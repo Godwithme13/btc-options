@@ -1,0 +1,33 @@
+# Срез опционов BTC (Deribit) раз в час — работает в облаке GitHub, даже когда компьютер выключен.
+# Результат коммитится в data/options/ и сразу виден на сайте (GitHub Pages) и в приложении на ПК.
+name: options
+
+on:
+  schedule:
+    - cron: "7 * * * *"        # каждый час в :07 UTC (GitHub может запускать с опозданием на 5–20 минут)
+  workflow_dispatch:            # кнопка «Run workflow» для ручного запуска
+
+permissions:
+  contents: write
+
+concurrency:
+  group: options
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Срез Deribit
+        run: python3 collect_options.py --out data/options --source cloud
+      - name: Сохранить в репозиторий
+        run: |
+          git config user.name "options-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/options
+          if git diff --cached --quiet; then echo "нет изменений"; exit 0; fi
+          git commit -m "options $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash || true
+          git push
