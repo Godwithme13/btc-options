@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC · опционы Deribit + график</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">BTCUSDT <span>Bybit</span></div>
+  <nav id="tfs"></nav>
+  <button id="astro-btn" class="tool" title="Подписи ЛОНГ/ШОРТ только в периоды нашего фона и в его сторону">Фон: вкл</button>
+  <button id="replay-btn" class="tool" title="Отмотать график назад и проиграть вперёд (Esc — выход)">⏪ Replay</button>
+  <button id="opt-btn" class="tool" title="Опционы Deribit: коридоры к экспирациям, журнал пятниц">Опционы</button>
+  <div class="right">
+    <span id="status" class="status">● загрузка</span>
+    <span class="clock">МСК <b id="clk-msk">--:--:--</b></span>
+    <span class="clock dim">NY <b id="clk-ny">--:--</b></span>
+  </div>
+</header>
+<main id="wrap">
+  <canvas id="bg"></canvas>
+  <div id="chart"></div>
+  <div id="legend">
+    <div id="lg-ohlc"></div>
+    <div id="lg-astro"></div>
+    <div id="lg-event"></div>
+    <div id="lg-ict"></div>
+  </div>
+  <div id="error" hidden></div>
+  <div id="opt-panel" hidden></div>
+  <div id="rp-hint" hidden>Кликните по графику — с какой свечи начать Replay · Esc — отмена</div>
+  <div id="rp-panel" hidden>
+    <span class="rp-label">⏪ Replay</span>
+    <button id="rp-play" title="Пуск / пауза (пробел)">▶</button>
+    <button id="rp-step" title="Следующая свеча (Shift + →)">⏭</button>
+    <select id="rp-speed" title="Свечей в секунду">
+      <option value="1">1×</option><option value="3" selected>3×</option><option value="10">10×</option><option value="30">30×</option>
+    </select>
+    <span id="rp-time">—</span>
+    <button id="rp-pick" title="Выбрать другую точку">⤺</button>
+    <button id="rp-exit" title="Выйти из Replay (Esc)">✕</button>
+  </div>
+</main>
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script>window.APP_STATIC = true;</script>
+<script src="app.js"></script>
+</body>
+</html>
